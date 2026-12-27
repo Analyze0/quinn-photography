@@ -3,38 +3,42 @@ const loader = document.getElementById('loader');
 const overlay = document.getElementById('overlay');
 const previewImg = document.getElementById('preview-image');
 const previewCaption = document.getElementById('preview-caption');
+let galleryLoadIndex = 0;
+let previewIndex = 0;
+let loading = false;
+const batchSize = 9;
 
 const photoDescriptions = {
-  '1.jpg': '',
-  '2.jpg': 'Plant Entrance',
-  '3.jpg': 'Boiler Hall',
-  '4.jpg': 'Roof Of Boiler Hall',
-  '5.jpg': '',
-  '6.jpg': 'Section A-1',
-  '7.jpg': 'Boiler Hall',
-  '8.jpg': 'A-2 Section Turbine',
-  '9.jpg': 'Decomissioned Control Room in A-2 Section',
-  '10.jpg': 'Decomissioned Control Room in A-2 Section',
-  '11.jpg': 'Decomissioned Control Room in A-2 Section',
-  '12.jpg': 'Half Active Panel in A-1 Control Room',
-  '13.jpg': 'Station A-1',
-  '14.jpg': 'A-1 Turbine Hall',
-  '15.jpg': 'Decomissioned Control Room in A-1 Section',
-  '16.jpg': 'Decomissioned Control Room in A-1 Section',
-  '17.jpg': 'Condensor in A-1 Section',
-  '18.jpg': 'Diesel Generator',
-  '19.jpg': 'Workers in the Reverse Osmosis Room',
-  '20.jpg': 'Beneath the A-1 Turbine Hall',
-  '21.jpg': 'Condensor in A-1 Section',
-  '22.jpg': 'Out of service fire extinguisher below A-1 Turbine Hall',
-  '23.jpg': 'Condensor Pit in A-1 Section',
-  '24.jpg': 'Condensor Pit in A-1 Section',
-  '25.jpg': 'Beneath A-2 Turbine Hall',
-  '26.jpg': 'Remote switches for during an emergency',
-  '27.jpg': 'Elevator Below the Boiler Hall'
+  '1.jpg': 'Plant Worker',
+  '2.jpg': 'Out of service fire extinguisher below A-1 Turbine Hall',
+  '3.jpg': 'Condensor Pit in A-1 Section',
+  '4.jpg': 'Condensor Pit in A-1 Section',
+  '5.jpg': 'Condensor Pit in A-1 Section',
+  '6.jpg': '',
+  '7.jpg': 'Elevator Below the Boiler Hall',
+  '8.jpg': 'Controls',
+  '9.jpg': 'Remote switches for during an emergency',
+  '10.jpg': 'Station A-2 Turbine Hall',
+  '11.jpg': 'Boilers',
+  '12.jpg': '',
+  '13.jpg': 'Exterior facing East',
+  '14.jpg': 'Control Panel',
+  '15.jpg': 'Condensor in A-1 Section',
+  '16.jpg': 'Roof Of Boiler Hall',
+  '17.jpg': 'Boiler Hall',
+  '18.jpg': 'A-2 Section Turbine',
+  '19.jpg': 'Decomissioned Control Room in A-2 Section',
+  '20.jpg': 'Decomissioned Control Room in A-2 Section',
+  '21.jpg': 'Decomissioned Control Room in A-2 Section',
+  '22.jpg': 'Decomissioned Control Room in A-2 Section',
+  '23.jpg': 'Station A-1 Turbine Hall',
+  '24.jpg': 'Station A-1',
+  '25.jpg': 'Decomissioned Control Room in A-1 Section',
+  '26.jpg': 'Decomissioned Control Room in A-1 Section',
+  '27.jpg': 'Decomissioned Control Room in A-1 Section'
 };
 
-const images = Array.from({ length: 26 }, (_, index) => `${index + 1}.jpg`);
+const images = Array.from({ length: 27 }, (_, index) => `${index + 1}.jpg`);
 
 for (let index = images.length - 1; index > 0; index--) {
   const randomIndex = Math.floor(Math.random() * (index + 1));
@@ -45,69 +49,47 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !overlay.hidden) {
     closePreview();
   } else if (event.key === 'ArrowRight' && !overlay.hidden) {
-    const nextIndex = (currentIndex + 1) % images.length;
-    const nextImage = gallery.querySelector(`img[src="images/${encodeURIComponent(images[nextIndex])}"]`);
-    if (nextImage) {
-      const description = photoDescriptions[images[nextIndex]] || '';
-      showPreview(nextImage, description);
-      currentIndex = nextIndex;
-    }
+    navigatePreview(1);
   } else if (event.key === 'ArrowLeft' && !overlay.hidden) {
-    const prevIndex = (currentIndex - 1 + images.length) % images.length;
-    const prevImage = gallery.querySelector(`img[src="images/${encodeURIComponent(images[prevIndex])}"]`);
-    if (prevImage) {
-      const description = photoDescriptions[images[prevIndex]] || '';
-      showPreview(prevImage, description);
-      currentIndex = prevIndex;
-    }
+    navigatePreview(-1);
   }
 });
 
 document.getElementById('right-button').addEventListener('click', () => {
-  if (!overlay.hidden) {
-    const nextIndex = (currentIndex + 1) % images.length;
-    const nextImage = gallery.querySelector(`img[src="images/${encodeURIComponent(images[nextIndex])}"]`);
-    if (nextImage) {
-      const description = photoDescriptions[images[nextIndex]] || '';
-      showPreview(nextImage, description);
-      currentIndex = nextIndex;
-    }
-  }
+  navigatePreview(1);
 });
 
 document.getElementById('left-button').addEventListener('click', () => {
-  if (!overlay.hidden) {
-    const prevIndex = (currentIndex - 1 + images.length) % images.length;
-    const prevImage = gallery.querySelector(`img[src="images/${encodeURIComponent(images[prevIndex])}"]`);
-    if (prevImage) {
-      const description = photoDescriptions[images[prevIndex]] || '';
-      showPreview(prevImage, description);
-      currentIndex = prevIndex;
-    }
-  }
+  navigatePreview(-1);
 });
-
-
-let randomImages = images.slice(0, 27);
-
-let currentIndex = 0;
-let loading = false;
-const batchSize = 9;
 
 function closePreview() {
   overlay.hidden = true;
   previewImg.src = '';
   previewCaption.textContent = '';
   previewCaption.hidden = true;
-  
+  document.body.classList.remove('preview-open');
 }
 
 function showPreview(image, description) {
+  previewIndex = images.indexOf(image.dataset.filename);
   previewImg.src = image.src;
   previewImg.alt = image.alt;
   previewCaption.textContent = description;
   previewCaption.hidden = !description;
   overlay.hidden = false;
+  document.body.classList.add('preview-open');
+}
+
+function navigatePreview(direction) {
+  if (overlay.hidden) return;
+
+  const nextIndex = (previewIndex + direction + images.length) % images.length;
+  const filename = images[nextIndex];
+  const nextImage = gallery.querySelector(`img[data-filename="${filename}"]`);
+  if (nextImage) {
+    showPreview(nextImage, photoDescriptions[filename] || '');
+  }
 }
 
 overlay.addEventListener('click', event => {
@@ -123,15 +105,16 @@ document.addEventListener('keydown', event => {
 });
 
 function loadNextBatch() {
-  if (loading || currentIndex >= images.length) return;
+  if (loading || galleryLoadIndex >= images.length) return;
 
   loading = true;
   loader.textContent = 'Loading photos…';
-  const nextBatch = images.slice(currentIndex, currentIndex + batchSize);
+  const nextBatch = images.slice(galleryLoadIndex, galleryLoadIndex + batchSize);
   const imagePromises = nextBatch.map(filename => new Promise(resolve => {
     const image = new Image();
     const description = (photoDescriptions[filename] || '').trim();
     image.alt = description || 'plant2 project photograph';
+    image.dataset.filename = filename;
     image.addEventListener('load', () => {
       image.classList.add('loaded');
       image.addEventListener('click', () => showPreview(image, description));
@@ -148,10 +131,10 @@ function loadNextBatch() {
     const fragment = document.createDocumentFragment();
     loadedImages.filter(Boolean).forEach(image => fragment.appendChild(image));
     gallery.appendChild(fragment);
-    currentIndex += nextBatch.length;
+    galleryLoadIndex += nextBatch.length;
     loading = false;
-    loader.textContent = currentIndex < images.length ? 'Scroll to load more photos' : 'All photos loaded';
-    if (currentIndex < images.length && loader.getBoundingClientRect().top < window.innerHeight + 500) {
+    loader.textContent = galleryLoadIndex < images.length ? 'Scroll to load more photos' : 'All photos loaded';
+    if (galleryLoadIndex < images.length && loader.getBoundingClientRect().top < window.innerHeight + 500) {
       loadNextBatch();
     }
   });

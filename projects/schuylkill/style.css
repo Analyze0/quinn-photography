@@ -9,8 +9,12 @@
 body {
     margin: 0;
     min-height: 100vh;
-    background: rgb(214, 214, 214);
+    background: rgb(19, 19, 19);
     color: white;
+}
+
+body.preview-open {
+    overflow: hidden;
 }
 
 a {
@@ -120,7 +124,10 @@ main {
 }
 
 .left-button button {
-    transform: translateX(-250px);
+    position: fixed;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
 }
 
 button {
@@ -129,4 +136,23 @@ button {
     color: white;
     font-size: 36px;
     cursor: pointer;
+}
+
+.home-button {
+    position: fixed;
+    left: 13px;
+    top: 13px;
+    z-index: 3;
+    padding: 12px;
+    display: grid;
+    place-items: center;
+    color: black;
+    background: transparent;
+    font-size: 18px;
+    line-height: 1;
+    background: rgb(230, 230, 230);
+    opacity: .7;
+    text-decoration: none;
+    border-radius: 14px;
+    font-weight: 600;
 }

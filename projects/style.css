@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300&display=swap');
+
+* {
+    user-select: none;
+    box-sizing: border-box;
+    font-family: "Montserrat", sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: rgb(19, 19, 19);
+    color: white;
+}
+
+body.preview-open {
+    overflow: hidden;
+}
+
+a {
+    font-family: "Montserrat", sans-serif;
+}
+
+main {
+    margin-left: 0px;
+    padding: 24px;
+}
+
+#gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+#gallery img {
+    border-radius: 20px;
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    cursor: zoom-in;
+    opacity: 0;
+    transition: opacity 250ms ease;
+}
+
+#gallery img.loaded {
+    opacity: 1;
+}
+
+#loader {
+    min-height: 48px;
+    padding: 20px;
+    color: #ccc;
+    text-align: center;
+}
+
+#loader.load-error {
+    color: #f66;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 48px 24px 24px;
+    background: rgba(0, 0, 0, 0.9);
+    cursor: zoom-out;
+}
+
+.overlay[hidden] {
+    display: none;
+}
+
+.overlay img {
+    max-width: 90%;
+    max-height: 82vh;
+    object-fit: contain;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.overlay p {
+    margin: 0;
+    color: white;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.overlay-close {
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 36px;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    main {
+        margin-left: 0;
+        padding: 16px;
+    }
+
+    #gallery {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 8px;
+    }
+
+    #gallery img {
+        height: 180px;
+    }
+}
+.right-button {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.left-button button {
+    position: fixed;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 36px;
+    cursor: pointer;
+}
+
+.home-button {
+    position: fixed;
+    left: 13px;
+    top: 13px;
+    z-index: 3;
+    padding: 12px;
+    display: grid;
+    place-items: center;
+    color: black;
+    background: transparent;
+    font-size: 18px;
+    line-height: 1;
+    background: rgb(230, 230, 230);
+    opacity: .7;
+    text-decoration: none;
+    border-radius: 14px;
+    font-weight: 600;
+}
+
+
+
+
+
+
+
+.projects {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 88px 24px 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 20px;
+}
+
+div.gallery {
+  height: auto;
+  user-select: none;
+  color: white;
+  background: #080808;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+div.gallery:hover {
+  background: #232323;
+}
+
+div.gallery a {
+  display: block;
+  line-height: 0;
+}
+
+div.gallery img {
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+div.desc {
+  padding: 15px;
+  text-align: center;
+}
+
+.responsive {
+  min-width: 0;
+}

@@ -1,5 +1,5 @@
 let img = Math.floor(Math.random() * 10) + 1;
-document.getElementById("img").src = "/home-imgs/" + img + ".jpg";
+document.getElementById("img").src = "home-imgs/" + img + ".jpg";
 
 description(img);
 
