@@ -26,7 +26,7 @@ const photoDescriptions = {
   '15.jpg': 'Condensor in A-1 Section',
   '16.jpg': 'Roof Of Boiler Hall',
   '17.jpg': 'Boiler Hall',
-  '18.jpg': 'A-2 Section Turbine',
+  '18.jpg': 'A-2 Section Turbine Hall',
   '19.jpg': 'Decomissioned Control Room in A-2 Section',
   '20.jpg': 'Decomissioned Control Room in A-2 Section',
   '21.jpg': 'Decomissioned Control Room in A-2 Section',

@@ -95,3 +95,53 @@ img {
     padding: 15px;
     border-radius: 12px;
 }
+
+@media (max-width: 700px) {
+    .title,
+    .about {
+        width: calc(100vw - 32px);
+        max-width: 475px;
+        box-sizing: border-box;
+    }
+
+    .title {
+        top: calc(50% - 140px);
+        transform: translate(-50%, -50%);
+    }
+
+    .options-wrapper {
+        width: min(320px, calc(100vw - 32px));
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .options-wrapper div {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: auto;
+        min-height: 56px;
+        margin: 0;
+        padding: 16px;
+        box-sizing: border-box;
+    }
+
+    .options-wrapper div p {
+        margin: 0;
+        transform: none;
+    }
+
+    .about {
+        top: calc(50% + 140px);
+        transform: translate(-50%, -50%);
+    }
+
+    .imgDescription {
+        left: 16px;
+        bottom: 16px;
+        max-width: calc(100vw - 32px);
+        box-sizing: border-box;
+        font-size: 14px;
+    }
+}
